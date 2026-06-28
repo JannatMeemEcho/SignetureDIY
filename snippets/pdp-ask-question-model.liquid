@@ -1,0 +1,124 @@
+<!-- Modal -->
+<div class="modal fade show" id="customAskModal" tabindex="-1" style="display:none;" aria-modal="true" role="dialog">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-header">
+      <p>Ask A Question</p>
+      <button type="button" class="close" id="closeModalBtn">&times;</button>
+    </div>
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="left-col">
+          <div>
+            <p class="askModalTitle">{{ product.title }}</p>
+            <p class="askModalPrice">From {{ product.price | money }} (inc VAT)</p>
+          </div>
+          {%- liquid
+            assign current_variant = product.selected_or_first_available_variant
+            assign featured_media = current_variant.featured_media
+            unless featured_media
+              if product.featured_media != blank
+                assign featured_media = product.featured_media
+              endif
+            endunless
+          -%}
+          {% if featured_media %}
+            <img
+              src="{{ featured_media | img_url: '1920x' }}"
+              alt="{{ featured_media.alt | split: "#" | first | escape }}"
+              width="100%"
+              loading="lazy"
+              height="100%"
+            >
+          {%- else -%}
+            <div class="bg-[#c9c9c9]">
+              {%- render 'icon-placeholder', icon: 'icon-product', class: 'w-full h-full' %}
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="right-col">
+          <form
+            method="post"
+            action="/contact#ContactForm"
+            accept-charset="UTF-8"
+            class="contact-form"
+            id="PopupContactForm"
+            autocomplete="off"
+          >
+            <input type="hidden" name="form_type" value="contact">
+            <input type="hidden" name="utf8" value="✓">
+
+            <div class="form-group mb-3">
+              <label>Your Name *</label>
+              <input
+                type="text"
+                class="form-control"
+                name="contact[name]"
+                required
+              >
+            </div>
+            <div class="form-group mb-3">
+              <label>Your Email Address *</label>
+              <input
+                type="email"
+                class="form-control"
+                name="contact[email]"
+                required
+              >
+            </div>
+            <div class="form-group mb-3">
+              <label>Your Telephone Number *</label>
+              <input
+                type="tel"
+                class="form-control"
+                name="contact[phone]"
+                required
+              >
+            </div>
+            <div class="form-group mb-3">
+              <label>Your Question *</label>
+              <textarea
+                class="form-control"
+                name="contact[question]"
+                rows="3"
+                required
+              ></textarea>
+            </div>
+            <div class="form-group mb-3">
+              <label>How would you like your question to be answered?</label>
+              <div>
+                <label class="mr-3">
+                  <input
+                    type="radio"
+                    name="contact[answer_type]"
+                    value="Email"
+                    checked
+                  >
+                  Email
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="contact[answer_type]"
+                    value="Telephone"
+                  >
+                  Telephone
+                </label>
+              </div>
+            </div>
+            <div>
+              <input type="hidden" name="contact[product_handle]" value="{{ product.handle }}">
+            </div>
+            <button
+              type="submit"
+              class="askFormSubmitBtn"
+            >
+              Submit Question
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade show" id="modalBackdrop" style="display:none;"></div>

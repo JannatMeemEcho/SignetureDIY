@@ -1,0 +1,498 @@
+{% doc %}
+  @prompt
+    I need a 2 column section, on the left side I need a H1 title and a short description, on the right side i need a call block split in two that has a heading short text and a phone number on the right and on the left has a image for a brand logo  , can you move the brand logo from the left side to the right side, can you add in controls to reduce the display width of each column, also on mobile the content is going beyond the screen on the right, can you change the columns position so they are central not aligned to the left of the page, can you set this entire block to be horizontally centred , on mobile the brand logo needs to be right aligned with the call heading and call text on the right and then the call phone number centred underneath, the brand logo should be on the right aligned, actually can you put the phone number back with the phone headline and text on the left side
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-two-column-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    padding: {{ block.settings.section_padding }}px;
+    background-color: {{ block.settings.background_color }};
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .ai-two-column-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: {{ block.settings.left_column_width }}% {{ block.settings.right_column_width }}%;
+    gap: {{ block.settings.column_gap }}px;
+    max-width: {{ block.settings.max_width }}px;
+    width: 100%;
+  }
+
+  .ai-two-column-left-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.content_gap }}px;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .ai-two-column-heading-{{ ai_gen_id }} {
+    margin: 0;
+    font-size: {{ block.settings.heading_size }}px;
+    color: {{ block.settings.heading_color }};
+    line-height: 1.2;
+    word-wrap: break-word;
+    font-weight: 700!important;
+  }
+
+  .ai-two-column-description-{{ ai_gen_id }} {
+    margin: 0;
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.description_color }};
+    line-height: 1.6;
+    word-wrap: break-word;
+  }
+
+  .ai-two-column-right-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .ai-two-column-call-block-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+    align-items: center;
+    padding-left: {{ block.settings.call_block_padding }}px;
+    padding-right: {{ block.settings.call_block_padding }}px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: {{ block.settings.call_block_bg_color }};
+    border-radius: {{ block.settings.call_block_border_radius }}px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .ai-two-column-logo-{{ ai_gen_id }} {
+    width: {{ block.settings.logo_size }}px;
+    height: {{ block.settings.logo_size }}px;
+    flex-shrink: 0;
+  }
+
+  .ai-two-column-logo-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .ai-two-column-logo-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+  }
+
+  .ai-two-column-logo-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-two-column-call-content-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ai-two-column-call-heading-{{ ai_gen_id }} {
+    margin: 0;
+    font-size: {{ block.settings.call_heading_size }}px;
+    color: {{ block.settings.call_heading_color }};
+    font-weight: 600;
+    word-wrap: break-word;
+  }
+
+  .ai-two-column-call-text-{{ ai_gen_id }} {
+    margin: 0;
+    font-size: {{ block.settings.call_text_size }}px;
+    color: {{ block.settings.call_text_color }};
+    word-wrap: break-word;
+  }
+
+  .ai-two-column-phone-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: {{ block.settings.phone_size }}px;
+    color: {{ block.settings.phone_color }};
+    text-decoration: none;
+    font-weight: 600;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .ai-two-column-phone-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.phone_hover_color }};
+  }
+
+  .ai-two-column-phone-icon-{{ ai_gen_id }} {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-two-column-wrapper-{{ ai_gen_id }} {
+      padding: {{ block.settings.section_padding | times: 0.6 }}px;
+    }
+
+    .ai-two-column-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: {{ block.settings.column_gap | times: 0.7 }}px;
+    }
+    .ai-two-column-call-content-{{ ai_gen_id }} {
+      gap: 2px;
+    }
+    .ai-two-column-heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.7 }}px;
+    }
+
+    .ai-two-column-description-{{ ai_gen_id }} {
+      font-size: {{ block.settings.description_size | times: 0.9 }}px;
+    }
+
+    .ai-two-column-call-block-{{ ai_gen_id }} {
+      padding: {{ block.settings.call_block_padding | times: 1.2 }}px;
+      grid-template-columns: 1fr auto;
+      gap: {{ block.settings.call_block_gap | times: 0.7 }}px;
+      box-sizing: border-box;
+    }
+
+    .ai-two-column-logo-{{ ai_gen_id }} {
+      width: {{ block.settings.logo_size | times: 0.8 }}px;
+      height: {{ block.settings.logo_size | times: 0.8 }}px;
+    }
+
+    .ai-two-column-phone-{{ ai_gen_id }} {
+      font-size: {{ block.settings.phone_size | times: 0.9 }}px;
+    }
+
+    .ai-two-column-call-heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.call_heading_size | times: 0.9 }}px;
+    }
+
+    .ai-two-column-call-text-{{ ai_gen_id }} {
+      font-size: {{ block.settings.call_text_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-two-column-wrapper-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-two-column-{{ ai_gen_id }}">
+    <div class="ai-two-column-left-{{ ai_gen_id }}">
+      {% if block.settings.heading != blank %}
+        <p class="ai-two-column-heading-{{ ai_gen_id }}">{{ block.settings.heading }}</p>
+      {% endif %}
+      {% if block.settings.description != blank %}
+        <div class="ai-two-column-description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+      {% endif %}
+    </div>
+
+    <div class="ai-two-column-right-{{ ai_gen_id }}">
+      <div class="ai-two-column-call-block-{{ ai_gen_id }}">
+        <div class="ai-two-column-call-content-{{ ai_gen_id }}">
+          {% if block.settings.call_heading != blank %}
+            <h3 class="ai-two-column-call-heading-{{ ai_gen_id }}">{{ block.settings.call_heading }}</h3>
+          {% endif %}
+          {% if block.settings.call_text != blank %}
+            <p class="ai-two-column-call-text-{{ ai_gen_id }}">{{ block.settings.call_text }}</p>
+          {% endif %}
+          {% if block.settings.phone_number != blank %}
+            <a href="tel:{{ block.settings.phone_number | replace: ' ', '' }}" class="ai-two-column-phone-{{ ai_gen_id }}">
+              <svg class="ai-two-column-phone-icon-{{ ai_gen_id }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              {{ block.settings.phone_number }}
+            </a>
+          {% endif %}
+        </div>
+
+        <div class="ai-two-column-logo-{{ ai_gen_id }}">
+          {% if block.settings.brand_logo %}
+            <img
+              src="{{ block.settings.brand_logo | image_url: width: 200 }}"
+              alt="{{ block.settings.brand_logo.alt | escape }}"
+              loading="lazy"
+              width="{{ block.settings.brand_logo.width }}"
+              height="{{ block.settings.brand_logo.height }}"
+            >
+          {% else %}
+            <div class="ai-two-column-logo-placeholder-{{ ai_gen_id }}">
+              {{ 'image' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Two column call block",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Left column"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome to Our Store"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Discover our premium collection of products designed to meet your needs.</p>"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#525151"
+    },
+    {
+      "type": "header",
+      "content": "Call block"
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_logo",
+      "label": "Brand logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_size",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo size",
+      "default": 80
+    },
+    {
+      "type": "text",
+      "id": "call_heading",
+      "label": "Heading",
+      "default": "Need Help?"
+    },
+    {
+      "type": "text",
+      "id": "call_text",
+      "label": "Text",
+      "default": "Call us today"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone number",
+      "default": "+44 20 1234 5678"
+    },
+    {
+      "type": "range",
+      "id": "call_heading_size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "call_text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "phone_size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Phone size",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "call_heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "call_text_color",
+      "label": "Text color",
+      "default": "#525151"
+    },
+    {
+      "type": "color",
+      "id": "phone_color",
+      "label": "Phone color",
+      "default": "#FB8500"
+    },
+    {
+      "type": "color",
+      "id": "phone_hover_color",
+      "label": "Phone hover color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "call_block_bg_color",
+      "label": "Background color",
+      "default": "#F6F6F6"
+    },
+    {
+      "type": "range",
+      "id": "call_block_padding",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "call_block_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "call_block_gap",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Gap between elements",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "left_column_width",
+      "min": 30,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "label": "Left column width",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "right_column_width",
+      "min": 20,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "label": "Right column width",
+      "default": 50
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Column gap",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Content gap",
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Two column call block"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,79 @@
+{% comment %}
+  Product Key Specifications - Displays selected key product specifications
+  If a metafield value is blank, that field won't be displayed
+{% endcomment %}
+
+<div class="key-specs-container">
+  {% if product.metafields.custom.certification != blank %}
+    <div class="key-info-item">
+      <p class="font-medium">Certification:</p>
+      <p>{{ product.metafields.custom.certification }}</p>
+    </div>
+  {% endif %}
+  
+  {% if product.metafields.custom.trim_down_by != blank %}
+    <div class="key-info-item">
+      <p class="font-medium">Trim Down By:</p>
+      <p>{{ product.metafields.custom.trim_down_by }}</p>
+    </div>
+  {% endif %}
+  
+  {% if product.metafields.custom.glazing_style != blank %}
+    <div class="key-info-item">
+      <p class="font-medium">Glazing Style:</p>
+      <p>{{ product.metafields.custom.glazing_style }}</p>
+    </div>
+  {% endif %}
+  
+  {% if product.metafields.custom.fire_rating != blank %}
+    <div class="key-info-item">
+      <p class="font-medium">Fire Rating:</p>
+      <p>{{ product.metafields.custom.fire_rating }}</p>
+    </div>
+  {% endif %}
+  
+  {% if product.metafields.custom.finish != blank %}
+    <div class="key-info-item">
+      <p class="font-medium">Finish:</p>
+      <p>{{ product.metafields.custom.finish }}</p>
+    </div>
+  {% endif %}
+  
+  {% if product.metafields.custom.construction != blank %}
+    <div class="key-info-item">
+      <p class="font-medium">Construction:</p>
+      <p>{% if product.metafields.custom.construction contains "[" %}
+        {% assign value = product.metafields.custom.construction | replace: '[', '' | replace: ']', '' | replace: '"', '' %}
+        {% assign values = value | split: ',' %}
+        {{ values | join: ", " }}
+      {% else %}
+        {{ product.metafields.custom.construction }}
+      {% endif %}</p>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .key-specs-container {
+    padding-top: 10px;
+  }
+  
+  .key-info-item {
+    margin-bottom: 10px;
+  }
+  
+  .key-info-item p.font-medium {
+    color: #6B7050;
+  }
+  
+  .key-info-item p:not(.font-medium) {
+    margin-left: 15px;
+    position: relative;
+  }
+  
+  .key-info-item p:not(.font-medium):before {
+    content: "•";
+    position: absolute;
+    left: -15px;
+  }
+</style>

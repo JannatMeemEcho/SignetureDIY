@@ -1,0 +1,243 @@
+{% style %}
+  .text-with-icon {
+      position: relative;
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @media screen and (min-width: 1100px) {
+          &.splide {
+            visibility: unset;
+          }
+          .splide__slide {
+          width:25%;
+        }
+        }
+        &:has(.splide)> div{
+          width:100%;
+        }
+        .splide__track {
+          width:100%;
+        }
+        .col {
+          display: flex !important;
+          align-items: center !important;
+          min-height: 38px;
+          justify-content: center;
+          gap: 8px;
+          .image{
+            svg{
+              width:20px;
+              height:20px;
+              color: #898989;
+            }
+          }
+          .text {
+            p {
+                /* font-size: 13px !important; */
+            }
+          }
+        }
+      }
+  }
+{% endstyle %}
+
+<div class="text-with-icon">
+  <div class="wrapper">
+    <div class="row carousel splide full-width" style="background-color:{{ section.settings.bg-color }};">
+      <div class="splide__track">
+        <ul class="splide__list">
+          <li class="first-col splide__slide">
+            <a href="{{ section.settings.firstlink }}">
+              <div class="col ">
+                <div class="image">
+                  {{ section.settings.image1 }}
+                </div>
+                <div class="text">
+                  <p>
+                    <strong>{{ section.settings.text1 }}</strong> - {{ section.settings.discription1 }}
+                  </p>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="second-col splide__slide">
+            <a href="{{ section.settings.secondlink }}">
+              <div class="col">
+                <div class="image">
+                  {{ section.settings.image2 }}
+                </div>
+                <div class="text">
+                  <p>
+                    <strong>{{ section.settings.text2 }}</strong> - {{ section.settings.discription2 }}
+                  </p>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <li class="third-col splide__slide">
+            <a href="{{ section.settings.thirdlink }}">
+              <div class="col">
+                <div class="image">
+                  {{ section.settings.image3 }}
+                </div>
+                <div class="text">
+                  <p>
+                    <strong>{{ section.settings.text3 }}</strong> - {{ section.settings.discription3 }}
+                  </p>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <li class="fourth-col splide__slide">
+            <a href="{{ section.settings.fourthlink }}">
+              <span class="col">
+                <div class="image">
+                  <p>{{ section.settings.image4 }}</p>
+                </div>
+                <div class="text">
+                  <p>
+                    <strong>{{ section.settings.text4 }}</strong> - {{ section.settings.discription4 }}
+                  </p>
+                </div>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Text And Icon Slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "header",
+      "content": "First Column"
+    },
+    {
+      "id": "image1",
+      "type": "html",
+      "label": "Svg Icon Code"
+    },
+    {
+      "id": "text1",
+      "type": "text",
+      "label": "Bold Text",
+      "default": "Best Price Promise"
+    },
+    {
+      "id": "discription1",
+      "type": "text",
+      "label": "Normal Text",
+      "default": "We Match It!"
+    },
+    {
+      "id": "firstlink",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Second Column"
+    },
+    {
+      "id": "image2",
+      "type": "html",
+      "label": "Svg Icon Code "
+    },
+    {
+      "id": "text2",
+      "type": "text",
+      "label": "Bold Text",
+      "default": "Fast Delivery"
+    },
+    {
+      "id": "discription2",
+      "type": "text",
+      "label": "Normal Text",
+      "default": "3-5 Day Delivery"
+    },
+    {
+      "id": "secondlink",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Third Column"
+    },
+    {
+      "id": "image3",
+      "type": "html",
+      "label": "Svg Icon Code"
+    },
+    {
+      "id": "text3",
+      "type": "text",
+      "label": "Bold Text",
+      "default": "1000s"
+    },
+    {
+      "id": "discription3",
+      "type": "text",
+      "label": "Normal Text",
+      "default": "of trusted reviews!"
+    },
+    {
+      "id": "thirdlink",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Forth Column"
+    },
+    {
+      "id": "image4",
+      "type": "html",
+      "label": "Svg Icon Code "
+    },
+    {
+      "id": "text4",
+      "type": "text",
+      "label": "Bold Text",
+      "default": "1300+ Weekly Sales"
+    },
+    {
+      "id": "discription4",
+      "type": "text",
+      "label": "Normal Text",
+      "default": "Best Choice"
+    },
+    {
+      "id": "fourthlink",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg-color",
+      "label": "Background Color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text And Icon Slider",
+      "category": "section"
+    }
+  ]
+}
+{% endschema %}

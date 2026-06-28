@@ -1,0 +1,239 @@
+{% comment %}
+  Product Specifications Tab - Displays product specifications from metafields
+  If a metafield value is blank, that row won't be displayed
+{% endcomment %}
+
+<div class="specifications-table-container">
+  <table class="specifications-table">
+    <tbody>
+      {% if product.metafields.custom.product_code != blank %}
+        <tr>
+          <th>Product Code</th>
+          <td>{{ product.metafields.custom.product_code }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.usage != blank %}
+        <tr>
+          <th>Usage</th>
+          <td>{{ product.metafields.custom.usage }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.skirting_height != blank %}
+        <tr>
+          <th>Skirting Height</th>
+          <td>{{ product.metafields.custom.skirting_height }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.length != blank %}
+        <tr>
+          <th>Length</th>
+          <td>{{ product.metafields.custom.length }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.width != blank %}
+        <tr>
+          <th>Width</th>
+          <td>{{ product.metafields.custom.width }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.height != blank %}
+        <tr>
+          <th>Height</th>
+          <td>{{ product.metafields.custom.height }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.thickness != blank %}
+        <tr>
+          <th>Thickness</th>
+          <td>{{ product.metafields.custom.thickness }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.trim_down_by != blank %}
+        <tr>
+          <th>Trim Down By</th>
+          <td>{{ product.metafields.custom.trim_down_by }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom._supplied_with != blank %}
+        <tr>
+          <th>Supplied With</th>
+          <td>{{ product.metafields.custom._supplied_with }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.ironmongery_type_ != blank %}
+        <tr>
+          <th>Ironmongery Type</th>
+          <td>{{ product.metafields.custom.ironmongery_type_ }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.butt_hinge_size != blank %}
+        <tr>
+          <th>Butt Hinge Size</th>
+          <td>{{ product.metafields.custom.butt_hinge_size }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.key_type_ != blank %}
+        <tr>
+          <th>Key Type</th>
+          <td>{{ product.metafields.custom.key_type_ }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.dimensions != blank %}
+        <tr>
+          <th>Dimensions</th>
+          <td>{{ product.metafields.custom.dimensions }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.product_weight_range != blank %}
+        <tr>
+          <th>Product Weight Range</th>
+          <td>{{ product.metafields.custom.product_weight_range }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.finish != blank %}
+        <tr>
+          <th>Finish</th>
+          <td>{{ product.metafields.custom.finish }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.door_style != blank %}
+        <tr>
+          <th>Door Style</th>
+          <td>{{ product.metafields.custom.door_style }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.construction != blank %}
+        <tr>
+          <th>Construction</th>
+          <td>{{ product.metafields.custom.construction }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.glazing_style != blank %}
+        <tr>
+          <th>Glazing Style</th>
+          <td>{{ product.metafields.custom.glazing_style }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.wood_colour_type != blank %}
+        <tr>
+          <th>Wood/Colour Type</th>
+          <td>{{ product.metafields.custom.wood_colour_type }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.fire_rating != blank %}
+        <tr>
+          <th>Fire Rating</th>
+          <td>{{ product.metafields.custom.fire_rating }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.warranty != blank %}
+        <tr>
+          <th>Warranty</th>
+          <td>{{ product.metafields.custom.warranty }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.certification != blank %}
+        <tr>
+          <th>Certification</th>
+          <td>{{ product.metafields.custom.certification }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.volume != blank %}
+        <tr>
+          <th>Volume</th>
+          <td>{{ product.metafields.custom.volume }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.sheen != blank %}
+        <tr>
+          <th>Sheen</th>
+          <td>{{ product.metafields.custom.sheen }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.oil_type != blank %}
+        <tr>
+          <th>Oil Type</th>
+          <td>{{ product.metafields.custom.oil_type }}</td>
+        </tr>
+      {% endif %}
+      
+      {% if product.metafields.custom.brand != blank %}
+        <tr>
+          <th>Brand</th>
+          <td>{{ product.metafields.custom.brand }}</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .specifications-table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-bottom: 30px;
+  }
+  
+  .specifications-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .specifications-table tr {
+    border-bottom: 1px solid #e8e8e8;
+  }
+  
+  .specifications-table tr:last-child {
+    border-bottom: none;
+  }
+  
+  .specifications-table th {
+    color: #6B7050;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 15px 12px 0;
+    width: 40%;
+    vertical-align: top;
+  }
+  
+  .specifications-table td {
+    padding: 12px 0;
+    vertical-align: top;
+  }
+  
+  @media screen and (max-width: 767px) {
+    .specifications-table th,
+    .specifications-table td {
+      padding: 10px 0;
+    }
+    
+    .specifications-table th {
+      width: 50%;
+    }
+  }
+</style>

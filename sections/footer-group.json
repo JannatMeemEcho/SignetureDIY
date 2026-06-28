@@ -1,0 +1,96 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "footer-2": {
+          "type": "text",
+          "settings": {
+            "open_by_default": false,
+            "heading_text": "WHY SHOP WITH US",
+            "subtext": "<p>Huge Stocks</p><p>Money Back Guarantee</p><p>100% Solid Oak</p><p>Environmentally Friendly</p><p>Traditional Construction Methods</p><p>Expert Advice and Guidance</p><p>Phone Support Available Mon-Sat</p><p>Free Delivery Over £750</p><p>Express and Flexible Delivery Options</p>",
+            "show_social_icons": false,
+            "image_width": 100,
+            "link_image_footer": "",
+            "open_new_window": false
+          }
+        },
+        "footer-0": {
+          "type": "link_list",
+          "settings": {
+            "open_by_default": false,
+            "heading_menu": "Company Information",
+            "menu": "footer-company-information",
+            "show_social_icons": false
+          }
+        },
+        "footer-1": {
+          "type": "link_list",
+          "settings": {
+            "open_by_default": false,
+            "heading_menu": "Customer Service",
+            "menu": "footer-customer-service",
+            "show_social_icons": false
+          }
+        },
+        "link_list_JMLJPG": {
+          "type": "link_list",
+          "settings": {
+            "open_by_default": false,
+            "heading_menu": "Top Categories",
+            "menu": "footer-top-categories",
+            "show_social_icons": false
+          }
+        },
+        "email_footer_qz87Gp": {
+          "type": "email_footer",
+          "settings": {
+            "open_by_default": true,
+            "heading_email": "Subscribe to our emails for £10 off your first order",
+            "subtext_email": "<p>(minimum spend £100)* T&C's apply<br/><br/></p>",
+            "show_social_icons": true
+          }
+        }
+      },
+      "block_order": [
+        "footer-2",
+        "footer-0",
+        "footer-1",
+        "link_list_JMLJPG",
+        "email_footer_qz87Gp"
+      ],
+      "settings": {
+        "columns_desktop": 5,
+        "show_language_selector": true,
+        "show_currency_selector": true,
+        "show_social_icons": false,
+        "payment_enable": true,
+        "custom_payment": "visa,master,maestro,paypal,apple_pay,google_pay,klarna",
+        "show_copyright": true,
+        "add_copyright_text": "",
+        "additional_layout": "vertical",
+        "show_powered": true,
+        "enable_follow_on_shop": false,
+        "horizontal_position": "right",
+        "top_padding": 0,
+        "bottom_padding": 40,
+        "top_padding_mobile": 0,
+        "bottom_padding_mobile": 28
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

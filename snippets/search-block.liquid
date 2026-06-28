@@ -1,0 +1,188 @@
+{% liquid
+assign search_type =  'query,' | append: settings.search_type 
+if settings.lang_direction contains request.locale.iso_code
+  assign is_rtl = true
+else
+  assign is_rtl = false
+endif
+%}
+
+<style>
+.top-menu-search {
+  position: relative;
+  z-index: 9; 
+  flex-grow:2!important;
+}
+
+.header-search {
+  position: relative;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  z-index: 10000;
+}
+
+.input-search {
+  width: calc(100% - 42px);
+  background: #fff;
+  border-radius: 50px;
+}
+
+.input-search::placeholder {
+  font-style: italic;
+  font-weight:600!important;
+}
+
+.custom-search-btn{
+  width: 34px;
+  height: 34px;
+  background: #000000;
+  border-radius: 50px;
+  padding: 10px;
+  margin-left: 8px;
+  color: #fff;
+}
+
+.custom-search-btn svg path{
+  stroke-width: 3;
+}
+
+.search-clear-icon {
+  position: absolute;
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 14px;
+  color: #999;
+  display: none;
+  z-index: 20;
+}
+</style>
+
+<div 
+  x-data="xModalSearch('{{ search_type }}','{{ settings.search_desktop_maximun_results }}',{{ settings.search_mobile_maximun_results }}, '{{ 'templates.search.product_type_default' | t }}')"
+  @click.outside="showSuggest = false"
+  class="header-search relative w-full"
+>
+
+  <div class="w-full relative">
+    <div class="flex items-center justify-center w-full relative text-[rgb(var(--colors-text-header))]">
+
+      <div class="max-w-[62rem] mx-auto w-full">
+        <div class="relative field flex">
+
+          <form 
+            class="grow relative" 
+            action="{{ routes.search_url }}" 
+            method="get" 
+            role="search"
+          >
+
+            <!-- SEARCH INPUT -->
+            <input 
+              id="search-in-modal"
+              x-model="query"
+              x-on:keyup="keyUp()"
+              @blur="setTimeout(() => showSuggest = false, 200)"
+              class="search-id-mobile-desktop input-search focus-visible:outline-none py-2 px-3 border w-full appearance-none outline-none {% if is_rtl %}text-right{% else %}text-left{% endif %}"
+              type="search"
+              name="q"
+              placeholder="Search for your perfect door..."
+              autocomplete="off"
+            >
+
+            <input type="hidden" name="options[prefix]" value="last">
+
+            <!-- SEARCH BUTTON -->
+            <button 
+              class="absolute top-1/2 -translate-y-1/2 custom-search-btn"
+              aria-label="Search">
+              {% render 'icon-alls', icon: 'icon-search' %}
+            </button>
+
+            {% if settings.predictive_search_enabled %}
+
+              <!-- RESULTS -->
+              <div 
+                class="search-dropdown mt-3"
+                x-html="result"
+                x-show="query.length > 0 && loading == false && result != ''"
+              ></div>
+
+              <!-- DEFAULT SUGGESTIONS -->
+              {% if settings.search_recomendation != blank or settings.popular_product_search != blank %}
+              <div 
+                class="search-dropdown mt-3"
+                x-cloak
+                x-show="query.length > 0 && result == ''"
+              >
+                {%- 
+                  render 'suggest-search', 
+                  search_recomendation: settings.search_recomendation, 
+                  popular_product_search: settings.popular_product_search 
+                -%}
+              </div>
+              {% endif %}
+
+            {% endif %}
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CLEAR BUTTON SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const inputs = document.querySelectorAll(".search-id-mobile-desktop");
+
+  if (!inputs.length) return;
+
+  inputs.forEach(function (input) {
+
+    const form = input.closest("form");
+    if (!form) return;
+
+    // Prevent duplicate clear buttons
+    if (form.querySelector(".search-clear-icon")) return;
+
+    const clearBtn = document.createElement("span");
+    clearBtn.innerHTML = "✕";
+    clearBtn.className = "search-clear-icon";
+    form.appendChild(clearBtn);
+
+    function toggleClearIcon() {
+      clearBtn.style.display = input.value.length > 0 ? "block" : "none";
+    }
+
+    input.addEventListener("input", toggleClearIcon);
+
+    clearBtn.addEventListener("click", function () {
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      clearBtn.style.display = "none";
+
+      // Close predictive search if Alpine is active
+      input.blur();
+    });
+
+    toggleClearIcon();
+
+  });
+
+});
+</script>
+

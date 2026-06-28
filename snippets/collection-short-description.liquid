@@ -1,0 +1,22 @@
+{% if collection.metafields.custom.short_description %}
+  <p class="collection-short-description text-[18px] leading-normal mt-4 text-left ltr{% if has_image %} image-treatment-text{% endif %}" style="width: 100%; max-width: 1200px; font-weight: 400; padding-left: 50px; margin-bottom: 5px;">
+    {{ collection.metafields.custom.short_description }}
+  </p>
+  
+  {% comment %} Mobile-specific styling with centered text {% endcomment %}
+  <style>
+    @media (max-width: 767px) {
+      .collection-short-description {
+        width: 90% !important; 
+        max-width: none !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 10px !important;
+        margin-bottom: 10px !important;
+        text-align: center !important;
+      }
+    }
+  </style>
+{% endif %}

@@ -1,0 +1,93 @@
+ {%- liquid
+  assign product = complementary_card_product
+  assign media_aspect_ratio = media_aspect_ratio | default: settings.product_image_ratio
+  assign ratio = 1
+  case media_aspect_ratio
+    when "portrait"   assign ratio = 1.5
+    when "landscape"  assign ratio = 0.75
+    when "wide"       assign ratio = 0.5625
+    when "3/4"        assign ratio = 1.33
+  endcase
+
+  assign product_featured_image = product.featured_media
+  if product_metafield != blank and product.metafields.custom[product_metafield]
+    assign product_featured_image = product.metafields.custom[product_metafield]
+  endif
+
+  assign second_image = product.media[1]
+-%}
+
+<div class="simple-card-product relative" x-data="xProductCart">
+
+  <!-- ======================================== -->
+  <!-- PRODUCT IMAGE with hover second image -->
+  <!-- ======================================== -->
+  <a 
+    href="{{ product.url }}"
+    class="block relative overflow-hidden group"
+    aria-label="{{ product.title }}"
+  >
+    <div class="relative w-full pb-[{{ ratio | times: 100 | round }}%]">
+
+      <!-- FIRST (MAIN) IMAGE -->
+      {% if product_featured_image %}
+        <img
+          src="{{ product_featured_image | image_url: width: 1500 }}"
+          srcset="
+            {{ product_featured_image | image_url: width: 450 }} 450w,
+            {{ product_featured_image | image_url: width: 750 }} 750w,
+            {{ product_featured_image | image_url: width: 900 }} 900w,
+            {{ product_featured_image | image_url: width: 1100 }} 1100w,
+            {{ product_featured_image | image_url: width: 1500 }} 1500w
+          "
+          sizes="(min-width: 768px) 33vw, 100vw"
+          class="absolute top-0 left-0 w-full transition-opacity duration-300
+                 {% if second_image %} group-hover:opacity-0 {% endif %}
+          "
+          alt="{{ product_featured_image.alt | escape }}"
+        >
+      {% else %}
+        <div class="absolute inset-0 bg-gray-200"></div>
+      {% endif %}
+
+      <!-- SECOND (HOVER) IMAGE -->
+      {% if second_image %}
+        <img
+          src="{{ second_image | image_url: width: 1500 }}"
+          class="absolute top-0 left-0 w-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          alt="{{ second_image.alt | escape }}"
+        >
+      {% endif %}
+    </div>
+  </a>
+
+
+  <!-- ======================================== -->
+  <!-- PRODUCT TITLE -->
+  <!-- ======================================== -->
+  <h3 class="mt-3 text-base item-title">
+    <a href="{{ product.url }}" class="">
+      {{ product.title | escape }}
+    </a>
+  </h3>
+
+
+  <!-- ======================================== -->
+  <!-- PRODUCT PRICE (uses native price snippet) -->
+  <!-- ======================================== -->
+  <div class="mt-3 item-price">
+    {% assign priceID = section_id | append: '-' | append: product.id %}
+    {% render 'price', priceID: priceID, product: product %}
+  </div>
+
+
+  <!-- ======================================== -->
+  <!-- View Product -->
+  <!-- ======================================== -->
+  <a href="{{ product.handle }}">
+    <button class="button button-solid duration-200 w-full mb-2 mt-5 pt-3 pb-3">
+      View Product
+    </button>
+  </a>
+
+</div>

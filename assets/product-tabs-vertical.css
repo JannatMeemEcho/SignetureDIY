@@ -1,0 +1,130 @@
+/* 
+ * Product Tabs Styling - Desktop and Mobile 
+ * Custom CSS for vertical tabs on mobile and styled tabs on desktop
+ */
+
+/* Desktop tab styling - square boxes */
+@media screen and (min-width: 768px) {
+  /* Tab items styling */
+  .product-tab .tab-item,
+  .product-tab [class*="border-tab-"] {
+    background-color: #6B7050 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin-right: 5px !important;
+    padding: 12px 20px !important;
+    transition: all 0.3s ease;
+    opacity: 1 !important;
+  }
+  
+  /* Active tab styling */
+  .product-tab .tab-item.tab-enabled,
+  .product-tab [class*="border-tab-"].tab-enabled {
+    background-color: #E0E5C1 !important;
+    color: #6B7050 !important;
+    border-bottom: none !important;
+    font-weight: 600;
+  }
+  
+  /* Remove opacity from non-active tabs */
+  .product-tab .tab-disable {
+    opacity: 1 !important;
+  }
+  
+  /* Add a bottom margin to the tabs container */
+  .product-tab .splide__track {
+    margin-bottom: 30px !important;
+  }
+}
+
+/* Mobile vertical tabs styling */
+@media screen and (max-width: 767px) {
+  /* Basic tab styling */
+  .product-tab .tab-item,
+  .product-tab [class*="border-tab-"] {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    margin: 0 0 8px 0 !important;
+    padding: 12px 15px !important;
+    background-color: #6B7050 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 0 !important;
+    position: relative;
+    transition: all 0.3s ease;
+    opacity: 1 !important;
+  }
+  
+  /* Active tab styling */
+  .product-tab .tab-item.tab-enabled,
+  .product-tab [class*="border-tab-"].tab-enabled {
+    background-color: #E0E5C1 !important;
+    color: #6B7050 !important;
+    font-weight: 600;
+  }
+  
+  /* Add + icon to tabs */
+  .product-tab .tab-item::after,
+  .product-tab [class*="border-tab-"]::after {
+    content: "+";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  /* Change + to - for active tab */
+  .product-tab .tab-item.tab-enabled::after,
+  .product-tab [class*="border-tab-"].tab-enabled::after {
+    content: "-";
+  }
+  
+  /* Remove opacity from non-active tabs */
+  .product-tab .tab-disable {
+    opacity: 1 !important;
+  }
+  
+  /* Hide dropdown trigger if it exists */
+  .product-tab .tab-selected {
+    display: none !important;
+  }
+  
+  /* Make tab container always visible */
+  .product-tab [class^="tabs-"] {
+    position: relative !important;
+    display: block !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    z-index: 1 !important;
+    margin-bottom: 20px;
+  }
+  
+  /* Fix for splide (horizontal scroll) */
+  .product-tab .splide__track {
+    overflow: visible !important;
+  }
+  
+  .product-tab .splide__list {
+    display: block !important;
+    flex-direction: column !important;
+    transform: none !important;
+  }
+  
+  /* Ensure all splide slides display properly in vertical layout */
+  .product-tab .splide__slide {
+    width: 100% !important;
+    min-width: 100% !important;
+    display: block !important;
+  }
+  
+  /* Add spacing between tabs and content */
+  .product-tab [class^="content-tabs-"] {
+    margin-top: 20px;
+  }
+}

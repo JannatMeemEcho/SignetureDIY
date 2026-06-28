@@ -1,0 +1,96 @@
+<div class="product-specifications-container">
+  <table class="specifications-table">
+    <tbody>
+      {% assign metafields_to_display = 
+        "Certification:custom.certification,
+        Skirting Height:custom.skirting_height,
+        Length:custom.length,
+        Usage:custom.usage,
+        Supplied With:custom._supplied_with,
+        Butt Hinge Size:custom.butt_hinge_size,
+        Product Weight Range:custom.product_weight_range,
+        Trim Down By:custom.trim_down_by,
+        Width:custom.width,
+        Glazing Style:custom.glazing_style,
+        Wood/Colour Type:custom.wood_colour_type,
+        Thickness:custom.thickness,
+        Height:custom.height,
+        Fire Rating:custom.fire_rating,
+        Finish:custom.finish,
+        Construction:custom.construction,
+        Brand:custom.brand,
+        Door Style:custom.door_style,
+        Product Groups:custom.product_groups,
+        Volume:custom.volume,
+        Sheen:custom.sheen,
+        Oil Type:custom.oil_type,
+        Door glass finish:shopify.door-glass-finish,
+        Door material:shopify.door-material,
+        Door suitable location:shopify.door-suitable-location,
+        Door surface finish:shopify.door-surface-finish,
+        Hardware finish:shopify.hardware-finish,
+        Intended application:shopify.intended-application,
+        Style:shopify.style,
+        Suitable space:shopify.suitable-space,
+        Product Code:custom.product_code" | split: "," %}
+      {% for item in metafields_to_display %}
+        {% assign parts = item | split: ":" %}
+        {% assign label = parts[0] | strip %}
+        {% assign key_parts = parts[1] | strip | split: "." %}
+        {% assign namespace = key_parts[0] %}
+        {% assign key = key_parts[1] %}
+        {% assign metafield_value = product.metafields[namespace][key].value %}
+        {% if metafield_value != blank %}
+          {% assign value_string = metafield_value | replace: '[', '' | replace: ']', '' | replace: '"', '' %}
+          {% assign clean_values = value_string | split: ',' %}
+          <tr class="specification-row">
+            <th class="specification-label">{{ label }}</th>
+            <td class="specification-value">{{ clean_values | join: ", " }}</td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<style>
+  .product-specifications-container {
+    padding: 20px 0;
+  }
+  .specifications-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .specification-row {
+    border-bottom: 1px solid rgba(107, 112, 80, 0.2);
+  }
+  .specification-label {
+    padding: 12px 15px;
+    font-weight: 600;
+    width: 30%;
+    text-align: left;
+    vertical-align: top;
+    color: #6B7050;
+    background-color: #f9f9f9;
+  }
+  .specification-value {
+    padding: 12px 15px;
+    width: 70%;
+    vertical-align: top;
+    background-color: #fff;
+  }
+  @media screen and (max-width: 767px) {
+    .specifications-table,
+    .specification-row,
+    .specification-label,
+    .specification-value {
+      display: block;
+      width: 100%;
+    }
+    .specification-label {
+      padding-bottom: 4px;
+    }
+    .specification-value {
+      padding-top: 0;
+    }
+  }
+</style>

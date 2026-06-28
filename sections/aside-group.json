@@ -1,0 +1,501 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.group.aside.name",
+  "type": "aside",
+  "sections": {
+    "product-labels-and-badges": {
+      "type": "product-labels-and-badges",
+      "blocks": {
+        "image_label_nRmkGL": {
+          "type": "image-label",
+          "settings": {
+            "show_on_product_card": true,
+            "show_on_product_page": true,
+            "applied_products": [],
+            "applied_collections": [
+              "special-offers"
+            ],
+            "image": "shopify://shop_images/uk-oak-doors-upto-10-percent-off-opt.png",
+            "opacity": 100,
+            "size": 4,
+            "size_mobile": 3,
+            "position": "top-right",
+            "horizontal_position": 5,
+            "vertical_position": 5,
+            "schedule_enabled": false,
+            "timezone": "-4",
+            "start_year": 2023,
+            "start_month": "1",
+            "start_day": "1",
+            "start_hour": "0",
+            "start_minute": "0",
+            "end_year": 2023,
+            "end_month": "1",
+            "end_day": "1",
+            "end_hour": "0",
+            "end_minute": "0"
+          }
+        },
+        "image_label_fVBPhe": {
+          "type": "image-label",
+          "name": "100% Solid Oak",
+          "settings": {
+            "show_on_product_card": true,
+            "show_on_product_page": true,
+            "applied_products": [
+              "bullnose-solid-oak-skirting-boards",
+              "chamfer-solid-oak-skirting-boards",
+              "lambs-tongue-solid-oak-skirting-boards",
+              "oak-brace-kit-including-plug-screw",
+              "oak-external-double-door-frame-and-aquamac-seal",
+              "oak-sample",
+              "ogee-solid-oak-skirting-boards",
+              "ovolo-solid-oak-skirting-boards",
+              "grade-solid-oak-latch-block-for-cottage-oak-doors",
+              "solid-oak-bullnose-architrave",
+              "solid-oak-chamfer-architrave",
+              "solid-oak-lambs-tongue-architrave",
+              "solid-oak-ogee-architrave",
+              "solid-oak-ovolo-architrave",
+              "solid-oak-square-edge-architrave",
+              "solid-oak-torus-architrave",
+              "square-edge-solid-oak-skirting-boards",
+              "torus-solid-oak-skirting-boards",
+              "solid-oak-double-door-lining-set",
+              "solid-oak-door-lining-set",
+              "external-solid-oak-door-frame-and-aquamac-seal",
+              "oak-pairmaker-for-internal-doors",
+              "oak-weatherbar-for-external-doors"
+            ],
+            "applied_collections": [
+              "latch-block",
+              "solid-oak-doors",
+              "solid-oak-external-doors",
+              "solid-oak-glazed-internal-doors",
+              "oak-window-boards",
+              "contemporary-bespoke-doors",
+              "bespoke-doors",
+              "french-bespoke-doors",
+              "glazed-bespoke-doors"
+            ],
+            "image": "shopify://shop_images/uk-oak-doors-100-percent.png",
+            "opacity": 100,
+            "size": 4,
+            "size_mobile": 3,
+            "position": "top-right",
+            "horizontal_position": 5,
+            "vertical_position": 5,
+            "schedule_enabled": false,
+            "timezone": "-4",
+            "start_year": 2023,
+            "start_month": "1",
+            "start_day": "1",
+            "start_hour": "0",
+            "start_minute": "0",
+            "end_year": 2023,
+            "end_month": "1",
+            "end_day": "1",
+            "end_hour": "0",
+            "end_minute": "0"
+          }
+        },
+        "image_label_WDpt7a": {
+          "type": "image-label",
+          "name": "£20 Off",
+          "disabled": true,
+          "settings": {
+            "show_on_product_card": true,
+            "show_on_product_page": true,
+            "applied_products": [
+              "solid-oak-v-groove-barn-door",
+              "french-door-kit-solid-oak"
+            ],
+            "applied_collections": [],
+            "image": "shopify://shop_images/uk-oak-doors-upto-20-off.png",
+            "opacity": 100,
+            "size": 4,
+            "size_mobile": 3,
+            "position": "top-right",
+            "horizontal_position": 96,
+            "vertical_position": 27,
+            "schedule_enabled": false,
+            "timezone": "-4",
+            "start_year": 2023,
+            "start_month": "1",
+            "start_day": "1",
+            "start_hour": "0",
+            "start_minute": "0",
+            "end_year": 2023,
+            "end_month": "1",
+            "end_day": "1",
+            "end_hour": "0",
+            "end_minute": "0"
+          }
+        },
+        "image_label_aYMB3q": {
+          "type": "image-label",
+          "name": "£25 Off",
+          "disabled": true,
+          "settings": {
+            "show_on_product_card": true,
+            "show_on_product_page": true,
+            "applied_products": [
+              "solid-oak-four-panel-glazed-french-door",
+              "victorian-4-panel-half-glazed-solid-oak-door",
+              "solid-oak-suffolk-half-glazed-door",
+              "solid-oak-bifold-barn-door",
+              "solid-oak-stable-barn-door",
+              "ledged-barn-hidden-fixings-solid-oak-door"
+            ],
+            "applied_collections": [],
+            "image": "shopify://shop_images/uk-oak-doors-upto-25-off.png",
+            "opacity": 100,
+            "size": 4,
+            "size_mobile": 3,
+            "position": "top-right",
+            "horizontal_position": 5,
+            "vertical_position": 5,
+            "schedule_enabled": false,
+            "timezone": "-4",
+            "start_year": 2023,
+            "start_month": "1",
+            "start_day": "1",
+            "start_hour": "0",
+            "start_minute": "0",
+            "end_year": 2023,
+            "end_month": "1",
+            "end_day": "1",
+            "end_hour": "0",
+            "end_minute": "0"
+          }
+        },
+        "image_label_kRAFUV": {
+          "type": "image-label",
+          "name": "£30 Off",
+          "disabled": true,
+          "settings": {
+            "show_on_product_card": true,
+            "show_on_product_page": true,
+            "applied_products": [
+              "solid-oak-1930s-style-glazed-door",
+              "oak-two-panel-door",
+              "five-panel-shaker-style-solid-oak-door",
+              "antique-reproduction-solid-oak-door"
+            ],
+            "applied_collections": [],
+            "image": "shopify://shop_images/uk-oak-doors-upto-30-off.png",
+            "opacity": 100,
+            "size": 4,
+            "size_mobile": 3,
+            "position": "top-right",
+            "horizontal_position": 5,
+            "vertical_position": 5,
+            "schedule_enabled": false,
+            "timezone": "-4",
+            "start_year": 2023,
+            "start_month": "1",
+            "start_day": "1",
+            "start_hour": "0",
+            "start_minute": "0",
+            "end_year": 2023,
+            "end_month": "1",
+            "end_day": "1",
+            "end_hour": "0",
+            "end_minute": "0"
+          }
+        },
+        "image_label_AjMg4A": {
+          "type": "image-label",
+          "name": "£35 Off",
+          "disabled": true,
+          "settings": {
+            "show_on_product_card": true,
+            "show_on_product_page": true,
+            "applied_products": [
+              "victorian-6-panel-solid-oak-door"
+            ],
+            "applied_collections": [],
+            "image": "shopify://shop_images/uk-oak-doors-upto-35-off.png",
+            "opacity": 100,
+            "size": 4,
+            "size_mobile": 3,
+            "position": "top-right",
+            "horizontal_position": 5,
+            "vertical_position": 5,
+            "schedule_enabled": false,
+            "timezone": "-4",
+            "start_year": 2023,
+            "start_month": "1",
+            "start_day": "1",
+            "start_hour": "0",
+            "start_minute": "0",
+            "end_year": 2023,
+            "end_month": "1",
+            "end_day": "1",
+            "end_hour": "0",
+            "end_minute": "0"
+          }
+        },
+        "image_label_iazjfK": {
+          "type": "image-label",
+          "name": "£110 Off",
+          "disabled": true,
+          "settings": {
+            "show_on_product_card": true,
+            "show_on_product_page": true,
+            "applied_products": [
+              "external-traditional-solid-oak-door"
+            ],
+            "applied_collections": [],
+            "image": "shopify://shop_images/uk-oak-doors-upto-110-off.png",
+            "opacity": 100,
+            "size": 4,
+            "size_mobile": 3,
+            "position": "top-right",
+            "horizontal_position": 5,
+            "vertical_position": 5,
+            "schedule_enabled": false,
+            "timezone": "-4",
+            "start_year": 2023,
+            "start_month": "1",
+            "start_day": "1",
+            "start_hour": "0",
+            "start_minute": "0",
+            "end_year": 2023,
+            "end_month": "1",
+            "end_day": "1",
+            "end_hour": "0",
+            "end_minute": "0"
+          }
+        },
+        "image_label_b3Czh9": {
+          "type": "image-label",
+          "name": "£165 Off",
+          "disabled": true,
+          "settings": {
+            "show_on_product_card": true,
+            "show_on_product_page": true,
+            "applied_products": [
+              "mexicano-contemporary-external-solid-oak-door"
+            ],
+            "applied_collections": [],
+            "image": "shopify://shop_images/uk-oak-doors-upto-165-off.png",
+            "opacity": 100,
+            "size": 4,
+            "size_mobile": 3,
+            "position": "top-right",
+            "horizontal_position": 5,
+            "vertical_position": 5,
+            "schedule_enabled": false,
+            "timezone": "-4",
+            "start_year": 2023,
+            "start_month": "1",
+            "start_day": "1",
+            "start_hour": "0",
+            "start_minute": "0",
+            "end_year": 2023,
+            "end_month": "1",
+            "end_day": "1",
+            "end_hour": "0",
+            "end_minute": "0"
+          }
+        },
+        "image_label_NVDqDb": {
+          "type": "image-label",
+          "disabled": true,
+          "settings": {
+            "show_on_product_card": true,
+            "show_on_product_page": true,
+            "applied_products": [
+              "ironmongery-value-pack"
+            ],
+            "applied_collections": [],
+            "image": "shopify://shop_images/uk-oak-doors-15-percent-off-with-doors.png",
+            "opacity": 100,
+            "size": 4,
+            "size_mobile": 3,
+            "position": "top-right",
+            "horizontal_position": 5,
+            "vertical_position": 5,
+            "schedule_enabled": false,
+            "timezone": "-4",
+            "start_year": 2023,
+            "start_month": "1",
+            "start_day": "1",
+            "start_hour": "0",
+            "start_minute": "0",
+            "end_year": 2023,
+            "end_month": "1",
+            "end_day": "1",
+            "end_hour": "0",
+            "end_minute": "0"
+          }
+        }
+      },
+      "block_order": [
+        "image_label_nRmkGL",
+        "image_label_fVBPhe",
+        "image_label_WDpt7a",
+        "image_label_aYMB3q",
+        "image_label_kRAFUV",
+        "image_label_AjMg4A",
+        "image_label_iazjfK",
+        "image_label_b3Czh9",
+        "image_label_NVDqDb"
+      ],
+      "custom_css": [
+        ".label-img img {width: 60px !important; height: 60px !important;}"
+      ],
+      "settings": {
+        "enable": true
+      }
+    },
+    "quick-view": {
+      "type": "quick-view",
+      "blocks": {
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {
+            "adapt_custom_price_format": false,
+            "show_tax_and_shipping": false,
+            "text_size_price": 70
+          }
+        },
+        "badges": {
+          "type": "badges",
+          "settings": {
+            "position_adapt": false
+          }
+        },
+        "variant-picker": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "picker_type": "button",
+            "max_swatch": 20,
+            "show_variant_option": true,
+            "show_option_in_tab": false,
+            "enable_color_swatches": true,
+            "swatch_size": "small"
+          }
+        },
+        "quantity-selector": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {
+            "style": "adapt"
+          }
+        },
+        "buy-buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_button_style": "primary",
+            "show_dynamic_checkout": false,
+            "show_atc_quantity": false,
+            "show_add_to_cart": true,
+            "show_price": false,
+            "hide_sale_price": true,
+            "preorder_button_label": "",
+            "preorder_message": "<p>This product will be available for sale in 2 weeks, but you can pre-order now to receive 10% discount!</p>",
+            "preorder_show_dynamic_button": false,
+            "show_background": false,
+            "box_type": "square",
+            "background_color_light": "rgba(0,0,0,0)",
+            "message_color_light": "rgba(0,0,0,0)",
+            "background_color_dark": "rgba(0,0,0,0)",
+            "message_color_dark": "rgba(0,0,0,0)",
+            "button_light": "rgba(0,0,0,0)",
+            "button_text_light": "rgba(0,0,0,0)",
+            "button_hover_light": "rgba(0,0,0,0)",
+            "button_text_hover_light": "rgba(0,0,0,0)",
+            "secondary_button_light": "rgba(0,0,0,0)",
+            "secondary_button_text_light": "rgba(0,0,0,0)",
+            "button_dark": "rgba(0,0,0,0)",
+            "button_text_dark": "rgba(0,0,0,0)",
+            "button_hover_dark": "rgba(0,0,0,0)",
+            "button_text_hover_dark": "rgba(0,0,0,0)",
+            "secondary_button_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)"
+          }
+        }
+      },
+      "block_order": [
+        "price",
+        "badges",
+        "variant-picker",
+        "quantity-selector",
+        "buy-buttons"
+      ],
+      "disabled": true,
+      "settings": {
+        "product": "eton-4-flat-panel-oak-door",
+        "show_product_name": false,
+        "title_size": 100,
+        "heading_tag": "h2",
+        "show_vendor": false,
+        "make_content_center": false,
+        "desktop_layout": "right",
+        "image_ratio": "natural",
+        "show_arrow_button": true,
+        "show_thumbnails": true,
+        "show_thumnail_mobile": false,
+        "thumbnail_position": "horizontal",
+        "transition_style": "fade",
+        "enable_video_autoplay": true,
+        "enable_video_loop": false,
+        "show_first_image_avaiable": true,
+        "show_media_with_variant_selected": false,
+        "option_to_classify_variant_media": "",
+        "show_atc_button": false,
+        "quickadd_position": "image",
+        "quickadd_mobile_position": "top",
+        "enable_quickview": false,
+        "quick_view_type": "popup",
+        "quickview_label": "Quick view",
+        "color_button": "#6b7050",
+        "color_text_button": "#f9f3f3",
+        "color_button_hover": "rgba(0,0,0,0)",
+        "color_text_button_hover": "rgba(0,0,0,0)",
+        "color_button_dark": "#000000",
+        "color_text_button_dark": "#ffffff",
+        "color_button_hover_dark": "rgba(0,0,0,0)",
+        "color_text_button_hover_dark": "rgba(0,0,0,0)"
+      }
+    },
+    "cookie-banner": {
+      "type": "cookie-banner",
+      "disabled": true,
+      "settings": {
+        "cookie_enabled": false,
+        "cookie_notice": "<p>We use cookies and similar technologies to provide the best experience on our website. </p>",
+        "cookie_delay": 4,
+        "content_alignment": "",
+        "button_accept": "Got it!",
+        "button_decline": "Decline",
+        "background_color_cookie_light": "#000000",
+        "text_color_cookie_light": "#898989",
+        "accept_button_background": "#6b7050",
+        "accept_button_text": "#ffffff",
+        "background_color_cookie_dark": "#000000",
+        "text_color_cookie_dark": "#898989",
+        "accept_button_background_dark": "#6b7050",
+        "accept_button_text_dark": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "product-labels-and-badges",
+    "quick-view",
+    "cookie-banner"
+  ]
+}

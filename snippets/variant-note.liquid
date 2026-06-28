@@ -1,0 +1,109 @@
+<style>
+/* pdp variant note */
+.variant-note-wrapper {
+  border: 1px solid #dddddd;
+  width: 100%;
+  padding: 5px 10px;
+  background-color: #f4f4f4;
+  position: relative;
+  color: #666;
+}
+
+.variant-note-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.variant-note-content img {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.variant-note-wrapper .cls-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 2px 9px;
+  {% comment %} border: 1px solid #e3e3e3; {% endcomment %}
+  cursor: pointer;
+}
+
+.variant-note-wrapper .cls-btn:hover {
+  background-color: #f2f2f2;
+}
+</style>
+
+
+{% assign option_name = "finish" %}
+{% assign found_option = product.options_with_values | where: "name", option_name | first %}
+{% if found_option %}
+  <div class="variant-note-wrapper mb-5">
+    <div class="variant-note-content">
+      <img src="https://cdn.shopify.com/s/files/1/0894/7223/7912/files/info.png?v=1771428887" alt="Graphic information icon" width="26" height="26">
+      <p></p>
+    </div>
+    <span class="cls-btn">X</span>
+  </div>
+{% endif %}
+
+
+<script>
+  document.addEventListener("alpine:initialized", function () {
+
+    let variantLabel = document.querySelector(
+      ".product-content-container .product-info"
+    );
+
+    let variantNote = document.querySelector(
+      ".variant-note-wrapper p"
+    );
+
+    let getNote = (variant)=>{
+      switch (variant) {
+        case "Antique Oak Oiled":
+          variantNote.innerText = "A antique oak finish, protecting the product whilst maintaining the original timber effect";
+          break;
+        case "Clear Oiled":
+          variantNote.innerText = "A clear matt finish, protecting the product whilst maintaining the original timber effect";
+          break;
+        case "Ebony Oak Oiled":
+          variantNote.innerText = "A ebony oak finish, protecting the product whilst maintaining the original timber effect";
+          break;
+        case "Medium Oak Oiled":
+          variantNote.innerText = "A medium oak finish, protecting the product whilst maintaining the original timber effect";
+          break;
+        case "Unfinished":
+          variantNote.innerText = "Supplied sanded and unfinished so that you can apply your own protection and finish";
+          break;
+        case "Prefinished Classic Dark":
+          variantNote.innerText = "A bespoke rich dark finish, protecting the product whilst maintaining the original timber effect";
+          break;
+        case "Prefinished":
+          variantNote.innerText = "A clear matt finish, protecting the product whilst maintaining the original timber effect";
+          break;
+      }
+    }
+
+    // initialise text
+    let currentVariant = document.querySelector('fieldset[data-option-name="finish"] input:checked');
+    if(currentVariant){
+      getNote(currentVariant.value)
+    }
+
+    // text on click
+    if (variantLabel) {
+      variantLabel.addEventListener("click", function (e) {
+
+        if (e.target.matches('input[name^="finish"]')) {
+          document.querySelector('.variant-note-wrapper').style.display = 'block';
+          getNote(e.target.value)
+        } else if(e.target.classList.contains('cls-btn')){
+          document.querySelector('.variant-note-wrapper').style.display = 'none';
+        }
+
+      });
+    }
+
+  });
+</script>

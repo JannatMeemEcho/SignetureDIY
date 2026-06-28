@@ -1,0 +1,187 @@
+{% comment %}
+  Custom styles for the horizontal product header
+  Include this snippet in your product-template.liquid file
+{% endcomment %}
+<style>
+/* Additional styling for horizontal product header */
+.product-header-horizontal {
+  border-color: rgba(var(--colors-line-and-borders), 0.2);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  margin-top: -10px; /* Reduce space between breadcrumb and product title */
+}
+
+/* Title size control - adjust these values to change the title size */
+.product-header-horizontal .product-title {
+  font-size: 1.2rem !important; /* Mobile title size */
+  line-height: 1.2;
+  margin-bottom: 0;
+  margin-top: 0; /* Ensure no extra top margin on title */
+  font-weight: bold !important; /* Make the title bold */
+  width: 100%; /* Ensure title doesn't get cut off */
+  overflow: visible; /* Prevent cutting off */
+}
+
+.product-title-container {
+  flex: 1;
+  min-width: 40%;
+}
+
+.product-reviews-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 30px; /* Add spacing between reviews and product code */
+}
+
+.product-code-container {
+  text-align: right;
+  min-width: 120px;
+}
+
+.product-code {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.product-code p:first-child {
+  font-size: 0.9rem;
+  color: rgba(var(--colors-text), 0.8);
+  margin-bottom: 2px;
+  display: block !important; /* Ensure "Product Code" text is always visible */
+}
+
+.product-code p:last-child {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  /* Desktop title size */
+  .product-header-horizontal .product-title {
+    font-size: 1.5rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .product-header-horizontal {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 10px;
+    padding-left: 15px; /* Add left padding to the entire container on mobile */
+    margin-top: -15px; /* Further reduced spacing for mobile */
+  }
+  
+  .product-title-container {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  
+  .product-reviews-container {
+    width: 100%;
+    justify-content: flex-start;
+    margin-right: 0;
+    {% comment %} margin-bottom: 10px; {% endcomment %}
+  }
+  
+  .product-code-container {
+    width: 100%;
+  }
+  
+  .product-code {
+    align-items: flex-start;
+  }
+}
+
+/* Additional spacing adjustments for container */
+.ltr.flex.relative.flex-wrap {
+  padding-top: 15px !important; /* Force override any existing padding */
+}
+
+/* Quick view specific styles */
+.quick-view .product-header-horizontal,
+#x-product-template-quick-view .product-header-horizontal {
+  margin-top: 0;
+  padding: 10px 0;
+  display: block; /* Change to block instead of flex for quick view */
+  width: 100%;
+  border-bottom: 1px solid rgba(var(--colors-line-and-borders), 0.2);
+}
+
+.quick-view .product-title,
+#x-product-template-quick-view .product-title {
+  font-size: 1.4rem !important;
+  margin-bottom: 10px;
+  display: block;
+  text-align: left;
+}
+
+.quick-view .product-reviews-container,
+#x-product-template-quick-view .product-reviews-container {
+  margin: 10px 0;
+  padding: 0;
+  display: block;
+  text-align: left;
+}
+
+.quick-view .product-code-container,
+#x-product-template-quick-view .product-code-container {
+  margin: 10px 0;
+  padding: 0;
+  display: block;
+  text-align: left;
+}
+
+.quick-view .product-code,
+#x-product-template-quick-view .product-code {
+  display: block;
+  text-align: left;
+}
+
+.quick-view .product-code p,
+#x-product-template-quick-view .product-code p {
+  display: inline-block !important;
+  margin-right: 5px;
+}
+
+/* Modal-specific quick view fixes */
+.w-full.h-full.fixed.top-0.left-0.z-[60] .product-header-horizontal {
+  display: block;
+  margin-top: 0;
+  padding: 10px 0;
+}
+
+.w-full.h-full.fixed.top-0.left-0.z-[60] .product-title {
+  font-size: 1.4rem !important;
+  margin-bottom: 10px;
+}
+
+.w-full.h-full.fixed.top-0.left-0.z-[60] .product-code {
+  display: block;
+  text-align: left;
+}
+
+.w-full.h-full.fixed.top-0.left-0.z-[60] .product-code p {
+  display: inline-block !important;
+  margin-right: 5px;
+}
+
+/* Mobile quick view fixes */
+@media (max-width: 767px) {
+  .quick-view .product-header-horizontal,
+  #x-product-template-quick-view .product-header-horizontal,
+  .w-full.h-full.fixed.top-0.left-0.z-[60] .product-header-horizontal {
+    padding: 10px 15px; /* Add some padding on mobile quick view */
+  }
+  
+  .quick-view .product-title,
+  #x-product-template-quick-view .product-title,
+  .w-full.h-full.fixed.top-0.left-0.z-[60] .product-title {
+    font-size: 1.3rem !important; /* Slightly smaller font for mobile quick view */
+    word-break: break-word; /* Prevent text overflow */
+    padding-right: 10px; /* Add some space on the right to prevent overlap with close button */
+  }
+}
+</style>

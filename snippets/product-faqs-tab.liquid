@@ -1,0 +1,175 @@
+<div class="product-faqs-container">
+  {% assign has_faqs = false %}
+  
+  {% for i in (1..4) %}
+    {% assign faq_key = 'product_faq_' | append: i %}
+    {% assign faq_answer_key = 'product_faq_' | append: i | append: '_answer' %}
+    
+    {% assign faq = product.metafields.custom[faq_key] %}
+    {% assign faq_answer = product.metafields.custom[faq_answer_key] %}
+    
+    {% if faq != blank and faq_answer != blank %}
+      {% assign has_faqs = true %}
+    {% endif %}
+  {% endfor %}
+  
+  {% if has_faqs %}
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% assign faq_count = 0 %}
+
+        {% for i in (1..4) %}
+          {% assign faq_key = 'product_faq_' | append: i %}
+          {% assign faq_answer_key = 'product_faq_' | append: i | append: '_answer' %}
+
+          {% assign faq = product.metafields.custom[faq_key] %}
+          {% assign faq_answer = product.metafields.custom[faq_answer_key] %}
+
+          {% if faq != blank and faq_answer != blank %}
+            {% unless faq_count == 0 %},{% endunless %}
+            {
+              "@type": "Question",
+              "name": {{ faq | strip_html | strip | json }},
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": {{ faq_answer | strip_html | strip | json }}
+              }
+            }
+            {% assign faq_count = faq_count | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      ]
+    }
+    </script>
+
+    <div class="faqs-grid">
+      {% for i in (1..4) %}
+        {% assign faq_key = 'product_faq_' | append: i %}
+        {% assign faq_answer_key = 'product_faq_' | append: i | append: '_answer' %}
+        
+        {% assign faq = product.metafields.custom[faq_key] %}
+        {% assign faq_answer = product.metafields.custom[faq_answer_key] %}
+        
+        {% if faq != blank and faq_answer != blank %}
+          <div 
+            class="faq-item"
+            x-data="{ open: false }"
+          >
+
+            <div 
+              class="faq-question"
+              @click="open = !open"
+            >
+              <span>{{ faq }}</span>
+              
+              <svg 
+                class="faq-icon"
+                :class="open ? 'rotate-45' : ''"
+                width="20" 
+                height="20" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M12 5V19M5 12H19"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div 
+              class="faq-answer" 
+              x-ref="content" 
+              x-show="window.innerWidth>=1001?open:true" 
+              x-collapse.duration.300ms="window.innerWidth>=1000" 
+              :style="window.innerWidth<768?({{ is_first | json }}?'max-height:none;opacity:1;':(open?'max-height:'+$refs.content.scrollHeight+'px;opacity:1;':'max-height:0px;opacity:0;')):''" 
+              style="overflow:hidden;transition:max-height 200ms ease,opacity 150ms ease;" 
+              x-cloak
+            >
+
+              <div class="faq-answer-inner">
+                {{ faq_answer }}
+              </div>
+            </div>
+
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-faqs">No FAQs available for this product.</p>
+  {% endif %}
+</div>
+
+<style>
+  .product-faqs-container {
+    padding: 20px 0;
+  }
+  
+  .faqs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  @media screen and (min-width: 768px) {
+    .faqs-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+  }
+  
+  .faq-item {
+    border-radius: 0;
+    overflow: hidden;
+  }
+  
+  .faq-question {
+    background-color: rgba(107, 112, 80, 0.1);
+    padding: 16px;
+    cursor: pointer;
+    position: relative;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .faq-icon {
+    min-width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+    color: #6B7050;
+  }
+
+  .rotate-45 {
+    transform: rotate(45deg);
+  }
+  
+  .faq-answer {
+    background-color: white;
+    border: 1px solid rgba(107, 112, 80, 0.1);
+    border-top: none;
+    overflow: hidden;
+  }
+
+  .faq-answer-inner {
+    padding: 16px;
+  }
+  
+  .no-faqs {
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(var(--colors-text), 0.7);
+  }
+
+  [x-cloak] { 
+    display: none !important; 
+  }
+</style>

@@ -1,0 +1,79 @@
+{% comment %}
+  Custom HTML Section
+  This section allows adding custom HTML content to any page through the theme customizer.
+{% endcomment %}
+
+<div class="custom-html-section" data-section-id="{{ section.id }}" data-section-type="custom-html">
+  <div class="page-width">
+    {% if section.settings.title != blank %}
+      <div class="section-header text-center">
+        <h2>{{ section.settings.title | escape }}</h2>
+      </div>
+    {% endif %}
+    
+    <div class="custom-html-container rte">
+      {{ section.settings.custom_html }}
+    </div>
+  </div>
+</div>
+
+{% if section.settings.add_padding %}
+<style>
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+</style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Custom HTML",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Custom Content"
+    },
+    {
+      "type": "html",
+      "id": "custom_html",
+      "label": "Custom HTML",
+      "default": "<p>Add your custom HTML here</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_padding",
+      "label": "Add custom padding",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom HTML",
+      "category": "Custom Content"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,208 @@
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  
+  
+  assign custom_price_format = settings.custom_price_format
+  if product.metafields.custom.custom_price_format.value.format
+    assign custom_price_format = product.metafields.custom.custom_price_format.value.format
+  endif
+  
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 1999
+  if settings.currency_code_enable
+    assign money_price = price | money_with_currency
+  else
+    assign money_price = price | money
+  endif
+  
+  if target == product and product.price_varies and custom_price_format == ''
+    assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+  endif
+  
+  assign middle_price = price
+  assign min_price = 0
+  assign max_price = 0
+  if product.variants.size > 1
+    assign index = product.variants.size | divided_by: 2.0 | floor
+    assign prices_variant = product.variants | sort: 'price' | map: 'price'
+    assign middle_price = prices_variant[index]
+  endif
+  if settings.currency_code_enable
+    assign min_price = target.price_min | money_with_currency
+    assign max_price = target.price_max | money_with_currency
+    assign middle_price = price_middle | money_with_currency
+  else
+    assign min_price = target.price_min | money
+    assign max_price = target.price_max | money
+    assign middle_price = middle_price | money
+  endif
+  
+  assign enable_price_range = false
+  if settings.enable_price_range and target.price_min < target.price_max and target == product
+    assign enable_price_range = true
+  endif
+-%}
+<div class="{{ container }} price leading-none">
+  <div class="{% if enable_price_range %} inline-block{% endif %}">
+    {% if target == product and custom_price_format and custom_price_format != '' and show_price_range %}
+      {% assign custom_price_html = custom_price_format
+        | replace: '{price}', money_price
+        | replace: '{max_price}', max_price
+        | replace: '{middle_price}', middle_price
+        | replace: '{min_price}', min_price
+      %}
+      {% if container contains 'main-product-price' and product.variants.size > 1 %}
+        <span class="priceFromText mr-1 rtl:ml-1 rtl:mr-0" style="display:none">From</span>
+      {% endif %}
+      {{ custom_price_html }}
+    {% else %}
+      <div class="hidden">{{ target.price }}</div>
+      {%- if compare_at_price > price %}
+        <p class="price{% if price_class != blank %} {{ price_class }}{% endif %}">
+          {% if container contains 'main-product-price' and product.variants.size > 1 %}
+            <span class="priceFromText mr-1 rtl:ml-1 rtl:mr-0" style="display:none">From</span>
+          {%- endif -%}
+          <span
+            class="priceAmount {% if compare_at_price > price %}price-sale selection:bg-text-[rgb(var(--colors-price-sale),0.2)] ml-1{% unless align_left %} rtl:mr-1 rtl:ml-0{% endunless %}{% endif %}">
+        {{ money_price }}
+      </span>
+          <span class="priceVatText">(inc VAT)</span>
+          {%- unless product.price_varies == false and product.compare_at_price_varies %}
+            <small class="cap rtl:inline-block vary-price">
+              <s class="rtl:leading-tight">
+                {%- if settings.currency_code_enable -%}
+                  <em>{{- compare_at_price | money_with_currency -}}</em>
+                {%- else -%}
+                  <em>{{- compare_at_price | money -}}</em>
+                {%- endif -%}
+              </s>
+            </small>
+          {%- endunless -%}
+        </p>
+      {%- else -%}
+        <p class="price{% if price_class != blank %} {{ price_class }}{% endif %}">
+          {% if container contains 'main-product-price' and product.variants.size > 1 %}
+            <span class="priceFromText mr-1 rtl:ml-1 rtl:mr-0" style="display:none">From</span>
+          {%- endif -%}
+          <span class="priceAmount">{{ money_price }}</span>
+          <span class="priceVatText">(inc VAT)</span>
+        </p>
+      {%- endif -%}
+      <small
+        class="text-[70%]{% if product.selected_or_first_available_variant.unit_price_measurement == nil %} hidden{% endif %}">
+        <span class="hidden">{{ 'products.product.price.unit_price' | t }}</span>
+        <span class="up price-item price-item--last">
+          <span>
+            {%- if settings.currency_code_enable %}
+              {{- product.selected_or_first_available_variant.unit_price | money_with_currency -}}
+            {% else %}
+              {{- product.selected_or_first_available_variant.unit_price | money -}}
+            {% endif %}
+          </span>
+          <span aria-hidden="true">/</span>
+          <span class="hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+          <span>
+            {%- if product.selected_or_first_available_variant.unit_price_measurement.reference_value != 1 -%}
+              {{- product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
+            {%- endif -%}
+            {{ product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}
+          </span>
+        </span>
+      </small>
+    {% endif %}
+  </div>
+  {% if enable_price_range and show_price_range %}
+    <button
+      id="price-range-{{ priceID }}"
+      class="price-range whitespace-nowrap flex-wrap pl-2 border-l border-solid inline-flex items-center gap-[3px] ml-1 rtl:border-r rtl:border-l-0 rtl:pl-0 rtl:pr-2 rtl:mr-1 rtl:ml-0{% if settings.price_popup != blank %} cursor-pointer{% else %} cursor-default{% endif %}"
+      {% if settings.price_popup != blank %}
+        @click.prevent="$store.xPopupPriceDetail.show($event, '{{ product.id }}', '{{ money_price }}', '{{ max_price }}', '{{ middle_price }}', '{{ min_price }}', '{{ shop.url }}', '{{ settings.price_popup.handle }}'); $store.xModal.setActiveElement('price-range-{{ priceID }}')"
+      {% else %}
+        aria-hidden="true"
+        tabindex="-1"
+      {% endif %}
+    >
+      <span>{{ min_price }} - {{ max_price }}</span>
+      {% if settings.price_popup != blank %}
+        <span
+          class="w-3.5 h-3.5 min-w-[14px] pt-0.5 pb-0.5 border rounded-full flex items-center justify-center mb-0.5">
+          {% render 'icon-alls', icon: 'icon-note-dot' %}
+        </span>
+      {% endif %}
+    </button>
+  {% endif %}
+</div>
+
+{% if container contains 'main-product-price' %}
+  <script>
+    (function () {
+      try {
+        var script = document.currentScript;
+        var container = script && script.previousElementSibling;
+        if (!container) return;
+        var hasVariantParam = new URLSearchParams(window.location.search).has('variant');
+        var label = container.querySelector('.priceFromText');
+        if (!label) return;
+        if (!hasVariantParam) {
+          label.style.display = '';
+        }
+      } catch (e) {}
+    })();
+  </script>
+{% endif %}
+
+{% comment %} {% if variant.metafields.custom.ppm != blank %} {% endcomment %}
+ {% if price_per_metre  %}
+  <div id="price-per-meter-section">
+    <p class="pricePerMetre mt-2"></p>
+  </div>
+ {% endif %}
+{% comment %} {% endif %} {% endcomment %}
+
+<!-- Start Hide price per metre -->
+ {% comment %} <script>
+  (() => {
+    document.addEventListener('DOMContentLoaded', function () {
+      let defaultValues = new Map();
+
+      document.querySelectorAll('.product-info fieldset input[type="radio"]').forEach((el, i) => {
+        if (el.checked) {
+          defaultValues.set(el.name, el.value);
+        }
+      });
+
+      document.querySelector('.product-info') && document.querySelector('.product-info').addEventListener('click', (e) => {
+        let previousSibling = e.target.parentElement.previousElementSibling;
+
+        if (!defaultValues.keys().toArray().includes(previousSibling.name)) {
+          return;
+        }
+
+        let showPrice = true;
+        defaultValues.keys().toArray().forEach((attributeName, i) => {
+          if (attributeName !== previousSibling.name) {
+            return;
+          }
+
+          if (previousSibling.value !== defaultValues.get(previousSibling.name)) {
+            showPrice = false;
+          }
+        });
+        if (!!document.getElementById('price-per-meter-section')) {
+          if (showPrice) {
+            document.getElementById('price-per-meter-section').style.display = 'block';
+          } else {
+            document.getElementById('price-per-meter-section').style.display = 'none';
+          }
+        }
+      });
+    });
+  })();
+</script>  {% endcomment %}
+
+<!-- End Hide price per metre -->

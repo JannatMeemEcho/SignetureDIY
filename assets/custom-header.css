@@ -1,0 +1,50 @@
+/* Custom header styling to fix navigation layout */
+@media screen and (min-width: 768px) {
+  /* Make the logo take less space */
+  .logo-name {
+    max-width: 150px !important;
+  }
+  
+  /* Reduce spacing in the navigation menu */
+  header.header {
+    column-gap: 10px !important;
+    grid-template-columns: auto 1fr auto !important;
+  }
+  
+  /* Make navigation more compact */
+  .header-navigation {
+    margin-left: 0 !important;
+  }
+  
+  /* Ensure the main menu items take less space */
+  .header-navigation .nav-item {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  
+  /* Make icons container take less space and stay on same row */
+  [grid-area="icons"] {
+    flex-shrink: 0 !important;
+    width: auto !important;
+    justify-self: end !important;
+    margin-left: auto !important;
+  }
+  
+  /* Reduce padding around icons */
+  .header-icon-account span,
+  .header-icon-cart span {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  
+  /* Ensure navigation area doesn't grow too large */
+  [grid-area="navigation"] {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  
+  /* Adjust the logo positioning */
+  .logo-name {
+    justify-self: start !important;
+  }
+}
